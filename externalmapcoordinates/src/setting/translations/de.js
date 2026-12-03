@@ -12,7 +12,7 @@ System.register([], function (e) {
         uiEnterTheFullUrlIncludingAspx: "Geben Sie die vollständige URL einschließlich .aspx-Datei ein",
         uiButtonVisibility: "Knopf Sichtbarkeit",
         uiHelp: "Hilfe",
-        uiShowHelpGuide: "Show Help Guide",
+        uiShowHelpGuide: "Hilfeanweisungen anzeigen",
         uiShowTheQuestionMarkButtonThat: "Zeigen Sie die Fragezeichentaste an, die das Widget-Hilfehandbuch öffnet",
         showPictometryButton: "Piktometrie-Taste anzeigen",
         showGoogleStreetViewButton: "Google Street View Button anzeigen",

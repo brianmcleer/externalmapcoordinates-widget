@@ -12,7 +12,7 @@ System.register([], function (e) {
         uiEnterTheFullUrlIncludingAspx: ".aspx dosyası dahil tüm URL girin",
         uiButtonVisibility: "Düğme Viability",
         uiHelp: "Yardım",
-        uiShowHelpGuide: "Show help guide",
+        uiShowHelpGuide: "Yardım kılavuzunu göster",
         uiShowTheQuestionMarkButtonThat: "Widget'ı açan soru işaret düğmesine göster",
         showPictometryButton: "Show Pictometry Düğme",
         showGoogleStreetViewButton: "Google Street View Düğmesini Göster",

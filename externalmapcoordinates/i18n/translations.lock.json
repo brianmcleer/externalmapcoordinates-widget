@@ -550,8 +550,8 @@
         "fr": {
           "file": "1728855f184b",
           "counts": {
-            "esri": 102,
-            "esri-check": 0,
+            "esri": 101,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -1627,24 +1627,18 @@
           "entries": {}
         },
         "de": {
-          "file": "1b830825fe3b",
+          "file": "1cde3b045237",
           "counts": {
-            "esri": 16,
+            "esri": 17,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1,
+            "machine": 0,
             "stale": 0,
             "missing": 0
           },
-          "entries": {
-            "uiShowHelpGuide": {
-              "t": "Show Help Guide",
-              "src": "machine",
-              "h": "03e9f0b81336"
-            }
-          }
+          "entries": {}
         },
         "el": {
           "file": "8b512cb9a2fb",
@@ -2050,14 +2044,14 @@
           "entries": {}
         },
         "tr": {
-          "file": "defb64e2e25a",
+          "file": "87a845006d72",
           "counts": {
-            "esri": 14,
+            "esri": 15,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 3,
+            "machine": 2,
             "stale": 0,
             "missing": 0
           },
@@ -2071,11 +2065,6 @@
               "t": "Pictometry Base URL",
               "src": "machine",
               "h": "16ce2bdbaf72"
-            },
-            "uiShowHelpGuide": {
-              "t": "Show help guide",
-              "src": "machine",
-              "h": "03e9f0b81336"
             }
           }
         },
