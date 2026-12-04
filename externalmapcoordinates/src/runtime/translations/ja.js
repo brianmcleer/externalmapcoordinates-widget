@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "緯度にピンを配置 {lat}, 経度 {lon}",
         srCopied: "クリップボードにコピーされた座標",
         srUnsupportedSr: "このマップは空間参照を使っています {wkid} ウィジェットが変換できません。 Web Mercator や WGS84 ベースマップを使用してください。",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "地図を選択してください。",
         selectMapWidget: "マップの選択",
         settings: "設定",

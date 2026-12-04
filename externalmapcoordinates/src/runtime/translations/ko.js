@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "위도에 핀 {lat}, 경도 {lon}",
         srCopied: "좌표 클립보드에 복사",
         srUnsupportedSr: "이 지도는 공간 참고를 사용합니다 {wkid} 위젯을 변환 할 수 없습니다. Web Mercator 또는 WGS84 Basemap을 사용하십시오.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "지도를 선택하십시오.",
         selectMapWidget: "맵 선택",
         settings: "설정",

@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin umieszczony na szerokości geograficznej {lat}długość geograficzna {lon}",
         srCopied: "Współrzędne skopiowane do schowka",
         srUnsupportedSr: "Ta mapa wykorzystuje odniesienie przestrzenne {wkid} którego widget nie może przekonwertować. Proszę użyć web mercator lub WGS84 basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Proszę wybrać mapę.",
         selectMapWidget: "Wybierz mapę",
         settings: "Parametry",

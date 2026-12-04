@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin đặt tại vĩ độ {lat}kinh độ {lon}",
         srCopied: "Tọa độ được sao chép vào bảng nháp",
         srUnsupportedSr: "Bản đồ này sử dụng tham chiếu không gian {wkid} mà ô điều khiển không thể chuyển đổi. Hãy sử dụng một bản đồ cơ bản Web Mercator hoặc WGS84.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Hãy chọn một bản đồ.",
         selectMapWidget: "Chọn bản đồ",
         settings: "Thiết lập",

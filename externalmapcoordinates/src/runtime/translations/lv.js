@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin novietots pie platuma {lat}, garums {lon}",
         srCopied: "Koordinātes nokopētas starpliktuvē",
         srUnsupportedSr: "Šī karte izmanto telpisko atsauci {wkid} kuru sīkrīks nevar konvertēt. Lūdzu, izmantojiet Web Mercator vai WGS84 bāzes karti.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Lūdzu izvēlieties karti.",
         selectMapWidget: "Izvēlēties karti",
         settings: "Iestatījumi",

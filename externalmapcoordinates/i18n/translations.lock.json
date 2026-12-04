@@ -3,8 +3,8 @@
   "generator": "exb-i18n-kit",
   "parts": {
     "runtime": {
-      "en": "82c778abac1d",
-      "keys": 105,
+      "en": "cddae809eca9",
+      "keys": 106,
       "hashes": {
         "_widgetLabel": "517142103b82",
         "latLon": "f6c7c2300b60",
@@ -42,7 +42,8 @@
         "textBoxPlaceholder": "c5fedd482074",
         "srPinPlaced": "6052606cef26",
         "srCopied": "9201f5c65f25",
-        "srUnsupportedSr": "3e253d64fbae",
+        "srUnsupportedSr": "ce5f4a9e2f83",
+        "copyFailed": "1fe5bb7414f9",
         "pleaseSelectMap": "7f1f0b5369d2",
         "selectMapWidget": "92cf37af88ec",
         "settings": "c7f73bb54d92",
@@ -114,7 +115,7 @@
       },
       "locales": {
         "ar": {
-          "file": "38b67884aae8",
+          "file": "2a80cad97ac9",
           "counts": {
             "esri": 90,
             "esri-check": 0,
@@ -123,7 +124,7 @@
             "existing": 0,
             "machine": 15,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -204,7 +205,7 @@
           }
         },
         "bg": {
-          "file": "0e377f9ad10d",
+          "file": "3e74515d199a",
           "counts": {
             "esri": 101,
             "esri-check": 0,
@@ -213,7 +214,7 @@
             "existing": 0,
             "machine": 4,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "googleStreetView": {
@@ -239,7 +240,7 @@
           }
         },
         "bs": {
-          "file": "ba875a3374fd",
+          "file": "b48d6340536b",
           "counts": {
             "esri": 101,
             "esri-check": 0,
@@ -248,7 +249,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 1
+            "missing": 2
           },
           "entries": {
             "latLon": {
@@ -269,7 +270,7 @@
           }
         },
         "ca": {
-          "file": "f2c47f7e0605",
+          "file": "e6996eb99ada",
           "counts": {
             "esri": 103,
             "esri-check": 0,
@@ -278,7 +279,7 @@
             "existing": 0,
             "machine": 2,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "zoom": {
@@ -294,7 +295,7 @@
           }
         },
         "cs": {
-          "file": "0b78024042fd",
+          "file": "1f68afc537e5",
           "counts": {
             "esri": 102,
             "esri-check": 0,
@@ -303,7 +304,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "googleStreetView": {
@@ -324,7 +325,7 @@
           }
         },
         "da": {
-          "file": "789c7a501bc4",
+          "file": "0cab7879a999",
           "counts": {
             "esri": 101,
             "esri-check": 0,
@@ -333,7 +334,7 @@
             "existing": 0,
             "machine": 4,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "zoom": {
@@ -359,7 +360,7 @@
           }
         },
         "de": {
-          "file": "fc6ac59ddf9d",
+          "file": "92f422b7db58",
           "counts": {
             "esri": 100,
             "esri-check": 0,
@@ -368,7 +369,7 @@
             "existing": 0,
             "machine": 5,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -399,7 +400,7 @@
           }
         },
         "el": {
-          "file": "4f08924ab898",
+          "file": "fffaa5cecdcb",
           "counts": {
             "esri": 105,
             "esri-check": 0,
@@ -408,12 +409,12 @@
             "existing": 0,
             "machine": 0,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {}
         },
         "es": {
-          "file": "6b1c7200287e",
+          "file": "29b79f928eac",
           "counts": {
             "esri": 95,
             "esri-check": 1,
@@ -422,7 +423,7 @@
             "existing": 0,
             "machine": 9,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -473,7 +474,7 @@
           }
         },
         "et": {
-          "file": "0fb05999ea9d",
+          "file": "b70b817bfdb7",
           "counts": {
             "esri": 100,
             "esri-check": 0,
@@ -482,7 +483,7 @@
             "existing": 0,
             "machine": 5,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -513,7 +514,7 @@
           }
         },
         "fi": {
-          "file": "3f9ba0e6504c",
+          "file": "778846ee8b6c",
           "counts": {
             "esri": 101,
             "esri-check": 0,
@@ -522,7 +523,7 @@
             "existing": 0,
             "machine": 4,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -548,7 +549,7 @@
           }
         },
         "fr": {
-          "file": "1728855f184b",
+          "file": "6c35dfe10e61",
           "counts": {
             "esri": 101,
             "esri-check": 1,
@@ -557,7 +558,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -578,7 +579,7 @@
           }
         },
         "he": {
-          "file": "5d39458dc99e",
+          "file": "c3881caf27e5",
           "counts": {
             "esri": 96,
             "esri-check": 0,
@@ -587,7 +588,7 @@
             "existing": 0,
             "machine": 9,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -638,7 +639,7 @@
           }
         },
         "hr": {
-          "file": "4ea8b77bb06d",
+          "file": "fa16502a93fa",
           "counts": {
             "esri": 103,
             "esri-check": 0,
@@ -647,7 +648,7 @@
             "existing": 0,
             "machine": 2,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -663,7 +664,7 @@
           }
         },
         "hu": {
-          "file": "5ddf0732c3dc",
+          "file": "fdcbf2e14994",
           "counts": {
             "esri": 103,
             "esri-check": 0,
@@ -672,7 +673,7 @@
             "existing": 0,
             "machine": 2,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "googleStreetView": {
@@ -688,7 +689,7 @@
           }
         },
         "id": {
-          "file": "24414f0a629b",
+          "file": "21ce29dfcb07",
           "counts": {
             "esri": 102,
             "esri-check": 0,
@@ -697,7 +698,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "googleStreetView": {
@@ -718,7 +719,7 @@
           }
         },
         "it": {
-          "file": "01d453d29e5a",
+          "file": "613533786901",
           "counts": {
             "esri": 99,
             "esri-check": 0,
@@ -727,7 +728,7 @@
             "existing": 0,
             "machine": 6,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -763,7 +764,7 @@
           }
         },
         "ja": {
-          "file": "5789606b07cb",
+          "file": "3539c3e72cbd",
           "counts": {
             "esri": 100,
             "esri-check": 1,
@@ -772,7 +773,7 @@
             "existing": 0,
             "machine": 4,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "copyHintSrOnly": {
@@ -798,7 +799,7 @@
           }
         },
         "ko": {
-          "file": "d101902dda2b",
+          "file": "db8fbe163d3d",
           "counts": {
             "esri": 102,
             "esri-check": 0,
@@ -807,7 +808,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "pictometryUrlPlaceholder": {
@@ -828,7 +829,7 @@
           }
         },
         "lt": {
-          "file": "0d74d6b252b1",
+          "file": "58c585e1c22f",
           "counts": {
             "esri": 104,
             "esri-check": 0,
@@ -837,7 +838,7 @@
             "existing": 0,
             "machine": 1,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "bingStreetside": {
@@ -848,7 +849,7 @@
           }
         },
         "lv": {
-          "file": "1510b021969c",
+          "file": "bdcc0f6338d9",
           "counts": {
             "esri": 102,
             "esri-check": 0,
@@ -857,7 +858,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -878,7 +879,7 @@
           }
         },
         "no": {
-          "file": "de17b61d7369",
+          "file": "daa6d01343d6",
           "counts": {
             "esri": 98,
             "esri-check": 0,
@@ -887,7 +888,7 @@
             "existing": 0,
             "machine": 7,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -928,7 +929,7 @@
           }
         },
         "nl": {
-          "file": "b6bd26502504",
+          "file": "8980fea7adf6",
           "counts": {
             "esri": 100,
             "esri-check": 0,
@@ -937,7 +938,7 @@
             "existing": 0,
             "machine": 5,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -968,7 +969,7 @@
           }
         },
         "pl": {
-          "file": "a947ec4c0214",
+          "file": "bacf7de97701",
           "counts": {
             "esri": 101,
             "esri-check": 0,
@@ -977,7 +978,7 @@
             "existing": 0,
             "machine": 4,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "pictometryImagery": {
@@ -1003,7 +1004,7 @@
           }
         },
         "pt-br": {
-          "file": "c603ab534ef8",
+          "file": "7818cc49a786",
           "counts": {
             "esri": 99,
             "esri-check": 0,
@@ -1012,7 +1013,7 @@
             "existing": 0,
             "machine": 6,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -1048,7 +1049,7 @@
           }
         },
         "pt-pt": {
-          "file": "3612455c9ac3",
+          "file": "f049d08531f0",
           "counts": {
             "esri": 101,
             "esri-check": 0,
@@ -1057,7 +1058,7 @@
             "existing": 0,
             "machine": 4,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -1083,7 +1084,7 @@
           }
         },
         "ro": {
-          "file": "c079df0d8f82",
+          "file": "f19e7679a87c",
           "counts": {
             "esri": 102,
             "esri-check": 0,
@@ -1092,7 +1093,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -1113,7 +1114,7 @@
           }
         },
         "ru": {
-          "file": "5b0e66364d89",
+          "file": "b7480ca2c1b8",
           "counts": {
             "esri": 104,
             "esri-check": 0,
@@ -1122,7 +1123,7 @@
             "existing": 0,
             "machine": 1,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "googleStreetView": {
@@ -1133,7 +1134,7 @@
           }
         },
         "sk": {
-          "file": "1f2f28b61839",
+          "file": "d2dedc497f91",
           "counts": {
             "esri": 103,
             "esri-check": 0,
@@ -1142,7 +1143,7 @@
             "existing": 0,
             "machine": 2,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -1158,7 +1159,7 @@
           }
         },
         "sl": {
-          "file": "470f8c95b27c",
+          "file": "650374a1e826",
           "counts": {
             "esri": 102,
             "esri-check": 0,
@@ -1167,7 +1168,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -1188,7 +1189,7 @@
           }
         },
         "sr": {
-          "file": "b897f7523150",
+          "file": "5d313eebc5ac",
           "counts": {
             "esri": 100,
             "esri-check": 0,
@@ -1197,7 +1198,7 @@
             "existing": 0,
             "machine": 5,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -1228,7 +1229,7 @@
           }
         },
         "sv": {
-          "file": "ba56dbe17094",
+          "file": "cf3d757cd902",
           "counts": {
             "esri": 96,
             "esri-check": 0,
@@ -1237,7 +1238,7 @@
             "existing": 0,
             "machine": 9,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -1288,7 +1289,7 @@
           }
         },
         "th": {
-          "file": "317f5fe5b69c",
+          "file": "ba13aa471b7c",
           "counts": {
             "esri": 103,
             "esri-check": 0,
@@ -1297,7 +1298,7 @@
             "existing": 0,
             "machine": 2,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "helpTroubleSpatialReference": {
@@ -1313,7 +1314,7 @@
           }
         },
         "tr": {
-          "file": "8a8f7ec31e68",
+          "file": "be66bb1fd057",
           "counts": {
             "esri": 96,
             "esri-check": 0,
@@ -1322,7 +1323,7 @@
             "existing": 0,
             "machine": 9,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "latLon": {
@@ -1373,7 +1374,7 @@
           }
         },
         "zh-cn": {
-          "file": "2769ac0eeb14",
+          "file": "3c8f5f029929",
           "counts": {
             "esri": 103,
             "esri-check": 0,
@@ -1382,7 +1383,7 @@
             "existing": 0,
             "machine": 2,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "googleMaps3D": {
@@ -1398,7 +1399,7 @@
           }
         },
         "uk": {
-          "file": "49ea6411d5a9",
+          "file": "184aa0039b78",
           "counts": {
             "esri": 104,
             "esri-check": 0,
@@ -1407,7 +1408,7 @@
             "existing": 0,
             "machine": 1,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "pictometryUrlPlaceholder": {
@@ -1418,7 +1419,7 @@
           }
         },
         "vi": {
-          "file": "350d7caf3ab6",
+          "file": "3c8f0751b3b6",
           "counts": {
             "esri": 105,
             "esri-check": 0,
@@ -1427,12 +1428,12 @@
             "existing": 0,
             "machine": 0,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {}
         },
         "zh-hk": {
-          "file": "44d17f3e8b73",
+          "file": "4840af3b26da",
           "counts": {
             "esri": 102,
             "esri-check": 0,
@@ -1441,7 +1442,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "googleMaps3D": {
@@ -1462,7 +1463,7 @@
           }
         },
         "zh-tw": {
-          "file": "44d17f3e8b73",
+          "file": "4840af3b26da",
           "counts": {
             "esri": 102,
             "esri-check": 0,
@@ -1471,7 +1472,7 @@
             "existing": 0,
             "machine": 3,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "googleMaps3D": {

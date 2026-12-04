@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin placerad på latitud {lat}Längd {lon}",
         srCopied: "Koordinater kopierade till clipboard",
         srUnsupportedSr: "Denna karta använder rumslig referens {wkid} som widgeten inte kan konvertera. Använd en Web Mercator eller WGS84-basplan.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Välj en karta.",
         selectMapWidget: "Välj en karta",
         settings: "Inställningar",

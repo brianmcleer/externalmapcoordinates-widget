@@ -59,6 +59,7 @@ class Setting extends React.PureComponent<SettingProps, Record<string, never>> {
                 <div className="w-100 d-flex justify-content-between align-items-center">
                     <Label>{label}</Label>
                     <Switch
+                        aria-label={label}
                         checked={!!checked}
                         onChange={(evt) => {
                             this.onToggleProperty(propName, evt.target.checked);
@@ -107,6 +108,7 @@ class Setting extends React.PureComponent<SettingProps, Record<string, never>> {
                                 className="w-100"
                                 value={config.pictometryBaseUrl || ''}
                                 placeholder="https://www.your-server.com/pictometry/viewer.aspx"
+                                aria-label={__t("uiPictometryBaseUrl")}
                                 onChange={this.onPictometryUrlChange}
                             />
                         </div>

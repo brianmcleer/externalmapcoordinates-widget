@@ -117,6 +117,9 @@ interface IState {
     helpOpen: boolean
     /** Whether the first-run hint banner is showing (until dismissed once, per browser). */
     showFirstRunHint: boolean
+    /** Visible status for problems the user must see (unsupported map coordinate system,
+     *  copy blocked). Empty when there is nothing to report. */
+    statusMessage: string
 }
 
 type WidgetProps = AllWidgetProps<IMConfig> & {
@@ -133,11 +136,20 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
     // View, pin, and click listener kept as instance variables so they survive
     // setState races and are reachable during unmount.
     private currentView: any = null
+    private currentJimuMapView: JimuMapView | null = null
+    // Popup state before the widget opened, restored exactly on close (an app that had
+    // popups off keeps them off). undefined means nothing was changed.
+    private savedPopupDisabled: boolean | undefined = undefined
+    private savedPopupEnabled: boolean | undefined = undefined
     private currentPinGraphic: any = null
     private clickListenerHandle: any = null
     // Save the view's original highlightOptions so we restore exactly what was
     // there, not a hardcoded default. Other widgets may have configured it.
     private savedViewHighlightOptions: any = undefined
+    // Maps SDK 5.x: every entry of view.highlights (default, temporary, and any named
+    // group another widget added), saved by name so each is restored exactly.
+    private highlightsChangeHandle: any = null
+    private savedNamedHighlights: Array<{ h: any, color: any, haloColor: any, fillOpacity: any, haloOpacity: any }> = []
     // Layer-view highlight suppression bookkeeping. Other EB widgets (Select,
     // Feature Info, Search, etc.) write to per-layer-view highlightOptions, which
     // override the view-level setting. We override them to transparent on open
@@ -163,7 +175,8 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         coordinatesCopied: false,
         jimuMapView: null,
         helpOpen: false,
-        showFirstRunHint: false
+        showFirstRunHint: false,
+        statusMessage: ''
     }
 
     textInputRef = React.createRef<HTMLInputElement>()
@@ -217,6 +230,7 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         this.isUnmounted = true
         this.handleWidgetClose()
         document.removeEventListener('keydown', this.handleKeyDown)
+        try { document.getElementById(`sr-announcer-${this.props.id}`)?.remove() } catch (_) { }
 
         // Backup cleanup in case state-based cleanup didn't fire.
         const view = this.currentView
@@ -312,15 +326,18 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         if (!jmv?.view) { return }
 
         this.currentView = jmv.view
+        this.currentJimuMapView = jmv
 
         jmv.view.when(
             () => {
+                this.suppressPopups(jmv)
                 this.applyViewSuppression(jmv.view)
                 this.safeSetState({ jimuMapView: jmv, mapViewReady: true })
                 this.addClickListener(jmv)
                 this.addViewWatch(jmv.view)
             },
             (_err: any) => {
+                this.suppressPopups(jmv)
                 this.safeSetState({ jimuMapView: jmv, mapViewReady: true })
                 this.addClickListener(jmv)
                 this.addViewWatch(jmv.view)
@@ -331,6 +348,7 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
     handleWidgetReopen = () => {
         const { jimuMapView } = this.state
         if (!jimuMapView?.view) { return }
+        this.suppressPopups(jimuMapView)
         this.applyViewSuppression(jimuMapView.view)
         this.addClickListener(jimuMapView)
         this.addViewWatch(jimuMapView.view)
@@ -338,8 +356,10 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
 
     // ── Live scale / zoom ────────────────────────────────────────────────────────
     // Scale and zoom follow the map as the user zooms, not just at click time.
-    // reactiveUtils is the Maps SDK 5.x way; view.watch() is kept as a fallback for
-    // older builds. Values are rounded the same way handleMapClick rounds them.
+    // reactiveUtils.watch is the supported way (Accessor.watch() is deprecated in Maps
+    // SDK 5.x). If the module is still loading, the current values show once and the
+    // module-load callback in componentDidMount attaches the watch.
+    // Values are rounded the same way handleMapClick rounds them.
     addViewWatch = (view: any) => {
         this.removeViewWatch()
         if (!view) { return }
@@ -359,11 +379,6 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
                 this.viewWatchHandle = ru.watch(() => [view.scale, view.zoom], update, { initial: true })
                 return
             }
-            if (typeof view.watch === 'function') {
-                this.viewWatchHandle = view.watch(['scale', 'zoom'], update)
-                update()
-                return
-            }
         } catch (e) {
             WARN('scale/zoom watch failed:', e)
         }
@@ -378,25 +393,53 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         }
     }
 
-    // ── Popup and highlight suppression ──────────────────────────────────────────
-    // Disable the view's popup, save the original view-level highlightOptions so
-    // we can restore exactly that value on close, then walk all layer views to
+    // ── Popup suppression ────────────────────────────────────────────────────────
+    // Maps SDK 5.2 deprecates MapView.popup and MapView.popupEnabled (removed in 6.0).
+    // Experience Builder 1.22 renders the map with the arcgis-map / arcgis-scene
+    // component (JimuMapView.mapComponent), whose popupDisabled property is the
+    // supported switch and covers both the popup component and the legacy popup.
+    // view.popupEnabled is only used when there is no map component (older EB).
+    // The state before opening is saved and restored, not forced back on.
+    suppressPopups = (jmv: JimuMapView | null) => {
+        if (!jmv) { return }
+        const el: any = (jmv as any).mapComponent
+        if (el && 'popupDisabled' in el) {
+            try {
+                if (this.savedPopupDisabled === undefined) { this.savedPopupDisabled = !!el.popupDisabled }
+                el.popupDisabled = true
+            } catch (_) { }
+        } else if (jmv.view && 'popupEnabled' in jmv.view) {
+            try {
+                if (this.savedPopupEnabled === undefined) { this.savedPopupEnabled = jmv.view.popupEnabled !== false }
+                jmv.view.popupEnabled = false
+            } catch (_) { }
+        }
+        // Close a popup that was already open when the widget opened. JimuMapView.closePopup
+        // also clears the popup features EB keeps for selection.
+        try {
+            if (typeof (jmv as any).closePopup === 'function') { (jmv as any).closePopup() } else { el?.closePopup?.() }
+        } catch (_) { }
+    }
+
+    restorePopups = () => {
+        const jmv: any = this.currentJimuMapView
+        if (this.savedPopupDisabled !== undefined) {
+            try { if (jmv?.mapComponent) { jmv.mapComponent.popupDisabled = this.savedPopupDisabled } } catch (_) { }
+            this.savedPopupDisabled = undefined
+        }
+        if (this.savedPopupEnabled !== undefined) {
+            try { if (this.currentView) { this.currentView.popupEnabled = this.savedPopupEnabled } } catch (_) { }
+            this.savedPopupEnabled = undefined
+        }
+    }
+
+    // ── Highlight suppression ────────────────────────────────────────────────────
+    // Save the original view-level highlight so we can restore exactly that value on
+    // close, then walk all layer views to
     // override their per-layer highlightOptions (which is how other EB widgets
     // like Select, Feature Info, and Search render highlights).
     applyViewSuppression = (view: any) => {
         if (!view) { return }
-
-        try { view.popupEnabled = false } catch (_) { }
-        try {
-            if (view.popup && 'autoCloseEnabled' in view.popup) {
-                // We want any stray popup to close itself the moment the view
-                // changes, not linger. (The original code had this set to false,
-                // which kept stray popups visible. Setting true is the right
-                // direction now that popupEnabled = false already suppresses
-                // normal popup behavior.)
-                (view.popup as any).autoCloseEnabled = true
-            }
-        } catch (_) { }
 
         // Save the original view-level highlight exactly once per open cycle so we
         // restore the user's actual setting, not a hardcoded default. Maps SDK 5.x
@@ -404,22 +447,15 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         // view.highlights styles every highlight() call instead. Both are handled.
         try {
             const highlights: any = view.highlights
-            if (highlights && typeof highlights.find === 'function') {
-                const def = highlights.find((h: any) => h?.name === 'default') ?? highlights.getItemAt?.(0)
-                if (def) {
-                    if (this.savedViewHighlightOptions === undefined) {
-                        this.savedViewHighlightOptions = {
-                            color: def.color?.clone ? def.color.clone() : def.color,
-                            haloColor: def.haloColor?.clone ? def.haloColor.clone() : def.haloColor,
-                            fillOpacity: def.fillOpacity,
-                            haloOpacity: def.haloOpacity
-                        }
-                    }
-                    def.color = [0, 0, 0, 0]
-                    def.haloColor = [0, 0, 0, 0]
-                    def.fillOpacity = 0
-                    def.haloOpacity = 0
+            if (highlights && typeof highlights.forEach === 'function') {
+                // Every named group, not only "default": EB widgets highlight with their
+                // own names (layerView.highlight(target, { name })).
+                this.suppressNamedHighlights(highlights)
+                if (this.highlightsChangeHandle) {
+                    try { this.highlightsChangeHandle.remove() } catch (_) { }
                 }
+                // A group added while the widget is open is blanked too.
+                this.highlightsChangeHandle = highlights.on?.('change', () => { this.suppressNamedHighlights(highlights) }) ?? null
             } else if ('highlightOptions' in view) {
                 if (this.savedViewHighlightOptions === undefined) {
                     this.savedViewHighlightOptions = view.highlightOptions
@@ -431,12 +467,36 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         this.suppressLayerViewHighlights(view)
     }
 
+    suppressNamedHighlights = (highlights: any) => {
+        try {
+            highlights.forEach((h: any) => {
+                if (!h || this.savedNamedHighlights.some(s => s.h === h)) { return }
+                this.savedNamedHighlights.push({
+                    h,
+                    color: h.color?.clone ? h.color.clone() : h.color,
+                    haloColor: h.haloColor?.clone ? h.haloColor.clone() : h.haloColor,
+                    fillOpacity: h.fillOpacity,
+                    haloOpacity: h.haloOpacity
+                })
+                h.color = [0, 0, 0, 0]
+                h.haloColor = [0, 0, 0, 0]
+                h.fillOpacity = 0
+                h.haloOpacity = 0
+            })
+        } catch (_) { }
+    }
+
+    // Per-layer-view highlightOptions is deprecated in Maps SDK 5.x (view.highlights
+    // above replaces it). On 5.x this only overrides a layer view where another widget
+    // has already set it; the widget never sets it on a layer view that has none.
     suppressLayerViewHighlights = (view: any) => {
         if (!view) { return }
         const transparent = { color: [0, 0, 0, 0], fillOpacity: 0, haloOpacity: 0 }
+        const sdk5 = !!(view.highlights && typeof view.highlights.forEach === 'function')
 
         const suppress = (lv: any) => {
             if (!lv) { return }
+            if (sdk5 && lv.highlightOptions == null) { return }
             try {
                 const alreadySaved = this.savedLayerViewHighlights.some(s => s.lv === lv)
                 if (!alreadySaved) {
@@ -462,23 +522,23 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
     restoreSuppression = () => {
         // Restore the view-level highlight to whatever it was before we touched it
         // (view.highlights "default" entry on Maps SDK 5.x, highlightOptions on 4.x).
-        if (this.currentView && this.savedViewHighlightOptions !== undefined) {
+        // Maps SDK 5.x: put every named highlight group back as it was.
+        this.savedNamedHighlights.forEach(({ h, color, haloColor, fillOpacity, haloOpacity }) => {
             try {
-                const view: any = this.currentView
-                const highlights: any = view.highlights
-                if (highlights && typeof highlights.find === 'function') {
-                    const def = highlights.find((h: any) => h?.name === 'default') ?? highlights.getItemAt?.(0)
-                    const saved = this.savedViewHighlightOptions
-                    if (def && saved) {
-                        if (saved.color !== undefined) def.color = saved.color
-                        if (saved.haloColor !== undefined) def.haloColor = saved.haloColor
-                        if (saved.fillOpacity !== undefined) def.fillOpacity = saved.fillOpacity
-                        if (saved.haloOpacity !== undefined) def.haloOpacity = saved.haloOpacity
-                    }
-                } else {
-                    view.highlightOptions = this.savedViewHighlightOptions
-                }
+                if (color !== undefined) h.color = color
+                if (haloColor !== undefined) h.haloColor = haloColor
+                if (fillOpacity !== undefined) h.fillOpacity = fillOpacity
+                if (haloOpacity !== undefined) h.haloOpacity = haloOpacity
             } catch (_) { }
+        })
+        this.savedNamedHighlights = []
+        if (this.highlightsChangeHandle) {
+            try { this.highlightsChangeHandle.remove() } catch (_) { }
+            this.highlightsChangeHandle = null
+        }
+        // Maps SDK 4.x: view-level highlightOptions.
+        if (this.currentView && this.savedViewHighlightOptions !== undefined) {
+            try { this.currentView.highlightOptions = this.savedViewHighlightOptions } catch (_) { }
             this.savedViewHighlightOptions = undefined
         }
 
@@ -749,9 +809,10 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
 
         if (!projectedPoint) {
             const wkid = (spatialReference as any)?.wkid ?? (spatialReference as any)?.latestWkid ?? 'unknown'
-            this.announceForScreenReader(
-                __dm.srUnsupportedSr.replace('{wkid}', String(wkid))
-            )
+            const msg = __dm.srUnsupportedSr.replace('{wkid}', String(wkid))
+            // Shown on screen as well: before, only screen-reader users were told.
+            this.safeSetState({ statusMessage: msg })
+            this.announceForScreenReader(msg)
             return
         }
 
@@ -769,6 +830,7 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         this.safeSetState({
             latitude,
             longitude,
+            statusMessage: '',
             scale: Math.round(jmv.view.scale),
             zoom: Math.round(jmv.view.zoom),
             clicked: true,
@@ -800,13 +862,28 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         if (!textBox) { return }
         try { textBox.select() } catch (_) { }
         const value = `${this.state.latitude}, ${this.state.longitude}`
-        navigator.clipboard.writeText(value)
-            .then(() => {
-                this.announceForScreenReader(__dm.srCopied)
-                this.safeSetState({ coordinatesCopied: true })
-                setTimeout(() => { this.safeSetState({ coordinatesCopied: false }) }, 3000)
-            })
-            .catch((e: any) => { this.beacon?.error(e, 'copy'); ERR('clipboard write failed:', e) })
+        const done = () => {
+            this.announceForScreenReader(__dm.srCopied)
+            this.safeSetState({ coordinatesCopied: true, statusMessage: '' })
+            setTimeout(() => { this.safeSetState({ coordinatesCopied: false }) }, 3000)
+        }
+        const failed = (e: any) => {
+            this.beacon?.error(e, 'copy')
+            ERR('clipboard write failed:', e)
+            // The text box is still selected, so Ctrl+C works; say so on screen.
+            this.safeSetState({ statusMessage: __dm.copyFailed })
+            this.announceForScreenReader(__dm.copyFailed)
+        }
+        // navigator.clipboard is undefined on pages not served over HTTPS; fall back to
+        // copying the selected text box instead of throwing.
+        const clip: any = (navigator as any)?.clipboard
+        if (clip && typeof clip.writeText === 'function') {
+            clip.writeText(value).then(done).catch(failed)
+            return
+        }
+        try {
+            if (document.execCommand && document.execCommand('copy')) { done() } else { failed(new Error('copy command unavailable')) }
+        } catch (e) { failed(e) }
     }
 
     // ── Reset / close ────────────────────────────────────────────────────────────
@@ -822,7 +899,7 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
             latitude: '', longitude: '',
             Pictometry3dUrl: '', GoogleStreetViewUrl: '', GoogleMaps3DUrl: '',
             BingSatelliteUrl: '', BingStreetsideUrl: '',
-            clicked: false, coordinatesCopied: false
+            clicked: false, coordinatesCopied: false, statusMessage: ''
         })
     }
 
@@ -833,9 +910,9 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         // Restore other widgets' highlight settings first so they work normally
         // the moment this widget closes.
         this.restoreSuppression()
+        this.restorePopups()
 
         if (this.currentView) {
-            try { this.currentView.popupEnabled = true } catch (_) { }
 
             // Remove only OUR pin, never view.graphics.removeAll().
             if (this.currentPinGraphic) {
@@ -855,7 +932,7 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
     __dmIntl = (this.props as any).intl
         const useMapWidget = this.props.useMapWidgetIds?.[0]
         const { config, theme, id: widgetId } = this.props
-        const { clicked, coordinatesCopied, mapViewReady, latitude, longitude, zoom, scale, helpOpen, showFirstRunHint } = this.state
+        const { clicked, coordinatesCopied, mapViewReady, latitude, longitude, zoom, scale, helpOpen, showFirstRunHint, statusMessage } = this.state
 
         if (!useMapWidget) {
             return (
@@ -893,15 +970,17 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
         const instructionsId = `instructions-${widgetId}`
         const textBoxId = `latLonTextBox-${widgetId}`
 
-        // Coordinate / scale / zoom section.
+        // Coordinate / scale / zoom section. Not a live region: zoom and scale change on
+        // every zoom step, and a live region here made screen readers read each one. The
+        // pin placement is announced through announceForScreenReader instead.
         const coordSections: React.ReactNode[] = [
-            <span key="coords" aria-live="polite">{`${__dm.latLon}: ${latitude}, ${longitude}`}</span>
+            <span key="coords">{`${__dm.latLon}: ${latitude}, ${longitude}`}</span>
         ]
         if (config.showZoom) {
-            coordSections.push(<span key="zoom" aria-live="polite">{`${__dm.zoom} ${zoom}`}</span>)
+            coordSections.push(<span key="zoom">{`${__dm.zoom} ${zoom}`}</span>)
         }
         if (config.showScale) {
-            coordSections.push(<span key="scale" aria-live="polite">{`${__dm.scale} 1:${scale}`}</span>)
+            coordSections.push(<span key="scale">{`${__dm.scale} 1:${scale}`}</span>)
         }
         const coordLine = coordSections.reduce<React.ReactNode[]>((acc, curr, i) =>
             acc.length === 0 ? [curr] : [...acc, ' | ', curr], [])
@@ -970,13 +1049,19 @@ class Widget extends React.PureComponent<WidgetProps, IState> {
                 )}
 
                 <div style={containerStyle}>
-                    <p id={instructionsId} role="alert" aria-live="polite" style={{ fontFamily }}>
+                    <p id={instructionsId} style={{ fontFamily }}>
                         {__dm.clickInstruction}
                     </p>
 
-                    <p aria-live="polite" style={{ fontFamily }}>
+                    <p style={{ fontFamily }}>
                         {mapViewReady ? coordLine : __dm.latLonWillBeHere}
                     </p>
+
+                    {statusMessage && (
+                        <p style={{ fontFamily, fontWeight: 600, maxWidth: '260px' }}>
+                            {statusMessage}
+                        </p>
+                    )}
 
                     <div style={btnGroupStyle} role="toolbar" aria-label={__dm.ariaToolbar}>
                         {config.showPictometry !== false && config.pictometryBaseUrl && linkButton(

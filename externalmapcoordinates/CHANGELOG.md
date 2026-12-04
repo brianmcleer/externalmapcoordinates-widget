@@ -2,6 +2,19 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.12.5 (2026-12-04)
+
+Esri check against Maps SDK for JavaScript 5.2 (Experience Builder 1.22).
+
+- Fixed: highlights from other widgets were only hidden for the `default` highlight group. On Maps SDK 5.x every entry in `view.highlights` (including groups other widgets add while this widget is open) is now hidden and restored by name. The deprecated per-layer-view `highlightOptions` is no longer set on 5.x; it is only overridden where another widget already set it.
+- Fixed: Copy Lat/Lon threw an error on pages not served over HTTPS (no `navigator.clipboard`). It now falls back to copying the selected text box, and when the browser blocks copying the widget says so on screen and to screen readers.
+- Fixed: a map in an unsupported coordinate system only told screen-reader users. The message now shows in the widget and lists the supported systems.
+- Accessibility: the coordinate line is no longer a live region, so screen readers do not read every zoom and scale change; the pin placement is still announced. The click instruction is no longer marked as an alert. The settings switches and the Pictometry URL box now have accessible names. The screen-reader announcer is removed on unmount.
+- Popups: suppressed through the map component's `popupDisabled` (Experience Builder 1.22 renders the map with `arcgis-map` / `arcgis-scene`). Maps SDK 5.2 deprecates `MapView.popup` and `MapView.popupEnabled`, and 6.0 removes them; `popupEnabled` is now only used when there is no map component (older Experience Builder). A popup already open when the widget opens is closed through `JimuMapView.closePopup()`.
+- Fixed: closing the widget forced map popups back on, even in apps that had them turned off. The popup setting from before the widget opened is now restored.
+- Removed deprecated Maps SDK calls: the `view.watch()` fallback (Accessor.watch is deprecated; `reactiveUtils.watch` is used) and `Popup.autoCloseEnabled` (the Popup widget is deprecated since 5.0).
+- New string `copyFailed`; `srUnsupportedSr` reworded. Other languages show English for these until the next translation sync.
+
 ## 1.12.4 (2026-09-18)
 
 - Settings: a **Show help guide** option. Turn it off and the question-mark button and the first-run hint both disappear; the guide itself is untouched. Undefined means on, so apps configured before this release keep their help button.

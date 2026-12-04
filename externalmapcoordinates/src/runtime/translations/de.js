@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin auf Breite platziert {lat}, Länge {lon}",
         srCopied: "Ins Clipboard kopierte Koordinaten",
         srUnsupportedSr: "Diese Karte verwendet räumlichen Bezug {wkid} die das Widget nicht konvertieren kann. Bitte verwenden Sie einen Web Mercator oder eine WGS84 Basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Bitte wählen Sie eine Karte.",
         selectMapWidget: "Karte auswählen",
         settings: "Einstellungen",

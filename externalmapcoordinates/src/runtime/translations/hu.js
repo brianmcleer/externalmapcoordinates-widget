@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin a szélességi fokon {lat}hosszúság {lon}",
         srCopied: "A vágólapra lemásolt koordináták",
         srUnsupportedSr: "Ez a térkép térbeli referenciát használ {wkid} amit a widget nem tud átalakítani. Kérjük, használja a Web Mercator vagy WGS84 basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Válasszon ki egy térképet.",
         selectMapWidget: "Térkép kiválasztása",
         settings: "Beállítások",

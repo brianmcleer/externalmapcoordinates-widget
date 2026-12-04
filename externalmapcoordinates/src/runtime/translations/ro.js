@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin plasat la latitudine {lat}, longitudine {lon}",
         srCopied: "Coordonate copiate în clipboard",
         srUnsupportedSr: "Această hartă utilizează referință spațială {wkid} care widget-ul nu se poate converti. Vă rugăm să utilizați un Web Mercator sau WGS84 bazămap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Alegeți o hartă.",
         selectMapWidget: "Selectaţi o hartă",
         settings: "Setări",

@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin asetatakse laiuskraadile {lat}pikkuskraadi {lon}",
         srCopied: "Lõikepuhvrisse kopeeritud koordinaadid",
         srUnsupportedSr: "See kaart kasutab ruumilisi viiteid {wkid} mida vidin ei saa teisendada. Palun kasutage veebimercatorit või WGS84 aluskaarti.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Palun vali kaart.",
         selectMapWidget: "Vali kaart",
         settings: "Seaded",

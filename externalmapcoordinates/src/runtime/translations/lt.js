@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Prisegti prie platumos {lat}, ilguma {lon}",
         srCopied: "Koordinatės nukopijuotos į iškarpinę",
         srUnsupportedSr: "Šiame žemėlapyje naudojama erdvinė nuoroda {wkid} kurios valdiklis negali konvertuoti. Prašome naudoti Web Mercator arba WGS84 basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Prašome pasirinkti žemėlapį.",
         selectMapWidget: "Pasirinkti žemėlapį",
         settings: "Nustatymai",

@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin asetettu leveysasteelle {lat}, pituuspiiri {lon}",
         srCopied: "Leikepöydälle kopioidut koordinaatit",
         srUnsupportedSr: "Tässä kartassa käytetään paikkatietoa {wkid} jonka vekotin ei voi muuntaa. Käytä Web Mercator tai WGS84 basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Valitse kartta.",
         selectMapWidget: "Valitse kartta",
         settings: "Asetukset",

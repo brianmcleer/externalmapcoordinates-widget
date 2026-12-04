@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin placed at laitude {lat}الطول {lon}",
         srCopied: "أجهزة تنسيق مجهزة على لوح المشبك",
         srUnsupportedSr: "تستخدم هذه الخريطة مرجعاً مكانياً {wkid} الذي لا يمكن أن يتحول. يرجى استخدام خريطة قاعدية على شبكة الإنترنت أو WGS84.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "الرجاء اختيار خريطة.",
         selectMapWidget: "تحديد خريطة",
         settings: "الإعدادات",

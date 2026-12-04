@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pino colocado à latitude {lat}, longitude {lon}",
         srCopied: "Coordenadas copiadas para a área de transferência",
         srUnsupportedSr: "Este mapa utiliza referência espacial {wkid} que o elemento não pode converter. Por favor, use um Web Mercator ou WGS84 basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Por favor, selecione um mapa.",
         selectMapWidget: "Selecionar um mapa",
         settings: "Definições",

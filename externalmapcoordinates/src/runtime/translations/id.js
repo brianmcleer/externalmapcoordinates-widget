@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin ditempatkan di lintang {lat}, bujur {lon}",
         srCopied: "Koordinat disalin ke papan klip",
         srUnsupportedSr: "Peta ini menggunakan referensi spasial {wkid} dimana widget tidak dapat dikonversi. Silakan gunakan Perampok Web atau peta bawah WGS84.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Silakan pilih peta.",
         selectMapWidget: "Pilih peta",
         settings: "Pengaturan",

@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin op breedtegraad {lat}lengtegraad {lon}",
         srCopied: "Coördinaten gekopieerd naar klembord",
         srUnsupportedSr: "Deze kaart gebruikt een ruimtelijke referentie {wkid} die het widget niet kan converteren. Gebruik een Web Mercator of WGS84 basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Selecteer een kaart.",
         selectMapWidget: "Een kaart selecteren",
         settings: "Instellingen",

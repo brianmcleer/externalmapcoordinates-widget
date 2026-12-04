@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Καρφιτσώστε σε γεωγραφικό πλάτος {lat}, γεωγραφικό μήκος {lon}",
         srCopied: "Αντιγραφείσες συντεταγμένες στο πρόχειρο",
         srUnsupportedSr: "Αυτός ο χάρτης χρησιμοποιεί χωρική αναφορά {wkid} το οποίο το widget δεν μπορεί να μετατρέψει. Παρακαλώ χρησιμοποιήστε ένα Web Mercator ή WGS84 χάρτη βάσης.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Παρακαλώ επιλέξτε ένα χάρτη.",
         selectMapWidget: "Επιλέξτε έναν χάρτη",
         settings: "Ρυθμίσεις",

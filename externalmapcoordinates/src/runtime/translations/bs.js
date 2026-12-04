@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin postavljen na geografskoj širini {lat}, geografska širina {lon}",
         srCopied: "Koordinate kopirane u clipboard",
         srUnsupportedSr: "Ova mapa koristi prostornu referencu {wkid} koju grafički element ne može pretvoriti. Molim koristite Web Mercator ili WGS84 baznu mapu.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Molim izaberite mapu.",
         selectMapWidget: "Odaberi kartu",
         settings: "Postavke",

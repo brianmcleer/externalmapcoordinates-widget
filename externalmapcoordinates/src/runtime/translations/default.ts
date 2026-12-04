@@ -49,7 +49,8 @@ export default {
     // Screen reader announcements
     srPinPlaced: "Pin placed at latitude {lat}, longitude {lon}",
     srCopied: "Coordinates copied to clipboard",
-    srUnsupportedSr: "This map uses spatial reference {wkid} which the widget cannot convert. Please use a Web Mercator or WGS84 basemap.",
+    srUnsupportedSr: "This map uses spatial reference {wkid}, which the widget cannot convert. Supported: Web Mercator, WGS84, UTM and Colorado State Plane.",
+    copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
 
     // Placeholder
     pleaseSelectMap: "Please select a map.",

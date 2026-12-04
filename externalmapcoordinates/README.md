@@ -6,7 +6,6 @@ An ArcGIS Experience Builder custom widget that displays the latitude/longitude,
 
 - Click anywhere on the map to drop a pin and capture coordinates (latitude/longitude, scale, zoom)
 - Scale and zoom update live as the map zooms in and out
-- Type or paste coordinates manually to zoom to a location
 - One-click links to:
   - Pictometry (with configurable base URL for organizations on a custom deployment)
   - Google Street View
@@ -20,7 +19,7 @@ An ArcGIS Experience Builder custom widget that displays the latitude/longitude,
 
 ## Requirements
 
-- ArcGIS Experience Builder Developer Edition **1.21**
+- ArcGIS Experience Builder Developer Edition **1.22** (Maps SDK for JavaScript 5.2)
 - Dependencies installed from the Experience Builder `client` folder with **pnpm**
 
 ## Install
@@ -39,7 +38,7 @@ An ArcGIS Experience Builder custom widget that displays the latitude/longitude,
    pnpm ci
    ```
 
-   Do not run `npm install` inside the widget folder on Experience Builder 1.21.
+   Do not run `npm install` inside the widget folder on Experience Builder 1.21 or later.
 4. Start (or restart) Experience Builder:
 
    ```
@@ -47,14 +46,14 @@ An ArcGIS Experience Builder custom widget that displays the latitude/longitude,
    ```
 5. The widget appears in the builder under **Custom**.
 
-## Experience Builder 1.21 TypeScript editor setup (Visual Studio)
+## Experience Builder 1.21 and later: TypeScript editor setup (Visual Studio)
 
-Experience Builder 1.21 installs the `client` folder with pnpm. Visual Studio cannot read through the pnpm junctions under `client\node_modules` (the Error List shows `IDE1100 "Access to the path ... is denied"`), so its TypeScript service has no types for React, jimu or the Maps SDK and reports hundreds of errors that the webpack build does not have.
+Experience Builder 1.21 and later install the `client` folder with pnpm. Visual Studio cannot read through the pnpm junctions under `client\node_modules` (the Error List shows `IDE1100 "Access to the path ... is denied"`), so its TypeScript service has no types for React, jimu or the Maps SDK and reports hundreds of errors that the webpack build does not have.
 
 This package ships the GIS Division's standard fix. It is editor-only (`noEmit`) and changes nothing about the build or the runtime bundle; webpack (`pnpm start` in `client`) remains the only type authority.
 
-- `tsconfig.json` next to `manifest.json`: no `baseUrl` or `paths`, `"types": []`, classic `"jsx": "react"`. Visual Studio never opens `node_modules` or `client\jimu-core`.
-- `src/exb-editor-shims.d.ts`: every module the widget imports (`react`, `jimu-core`, `jimu-arcgis`, `jimu-ui`, `jimu-theme`, `calcite-components`, `esri/*`, `*.css`, `*.svg`) declared ambiently, plus a global `JSX` namespace so classic JSX type-checks. This file is a copy of the shared master and is identical across the GIS Division's widgets.
+- `tsconfig.json` next to `manifest.json`: no `baseUrl` or `paths`, `"types": []`, `"jsx": "react-jsx"` with `"jsxImportSource": "@emotion/react"`. The jsx setting must match the Experience Builder client because ts-loader reads this file during the build.
+- `src/exb-editor-shims.d.ts`: every module the widget imports (`react`, `jimu-core`, `jimu-arcgis`, `jimu-ui`, `jimu-theme`, `calcite-components`, `esri/*`, `*.css`, `*.svg`) declared ambiently, plus a global `JSX` namespace. This file is a copy of the shared master and is identical across the GIS Division's widgets.
 - `src/vendor-shims.d.ts`: the few additions this widget needs beyond the master (`WidgetPlaceholder`).
 
 After replacing an older copy of the widget:

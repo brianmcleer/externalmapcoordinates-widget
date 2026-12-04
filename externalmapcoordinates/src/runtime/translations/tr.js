@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin entitude at latitude {lat}Uzunlık {lon}",
         srCopied: "Saçboard'a kopyalanan koordinatlar",
         srUnsupportedSr: "Bu harita, uzaysal referans kullanır {wkid} which the widget can turn. Lütfen bir Web Mercator veya WGS84 bazmap kullanın.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Lütfen bir harita seçin.",
         selectMapWidget: "Harita seç",
         settings: "Ayarlar",

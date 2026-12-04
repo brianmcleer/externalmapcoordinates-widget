@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pincat situat a la latitud {lat}, longitud {lon}",
         srCopied: "Coordenades copiades al porta- retalls",
         srUnsupportedSr: "Aquest mapa utilitza referència espacial {wkid} que l' estri no pot convertir. Si us plau, useu un mapa de base Web Mercator o WSG4.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Seleccioneu un mapa.",
         selectMapWidget: "Seleccioneu un mapa",
         settings: "Configuració",

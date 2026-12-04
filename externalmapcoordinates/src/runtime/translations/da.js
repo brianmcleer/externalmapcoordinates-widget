@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin placeret ved breddegrad {lat}, længdegrad {lon}",
         srCopied: "Koordinater kopieret til udklipsholderen",
         srUnsupportedSr: "Dette kort bruger geografisk reference {wkid} som kontrollen ikke kan konvertere. Brug venligst en Web Mercator eller WGS84 basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Vælg et kort.",
         selectMapWidget: "Vælg et kort",
         settings: "Indstillinger",

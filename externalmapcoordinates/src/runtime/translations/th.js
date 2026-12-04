@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "ปักหมุดไว้ที่ละติจูด {lat}เส้นแวง {lon}",
         srCopied: "พิกัดที่คัดลอกไปยังคลิปบอร์ด",
         srUnsupportedSr: "แผนที่นี้ใช้พื้นที่อ้างอิง {wkid} ซึ่งวิดเจ็ตไม่สามารถแปลงได้ กรุณาใช้ MERD หรือ WGS84 เบสแมป.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "โปรดเลือกแผนที่.",
         selectMapWidget: "เลือกแผนที่",
         settings: "การตั้งค่า",

@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/github/license/brianmcleer/externalmapcoordinates-widget)](LICENSE) [![Release](https://img.shields.io/github/v/release/brianmcleer/externalmapcoordinates-widget?display_name=tag)](https://github.com/brianmcleer/externalmapcoordinates-widget/releases) [![Issues](https://img.shields.io/github/issues/brianmcleer/externalmapcoordinates-widget)](https://github.com/brianmcleer/externalmapcoordinates-widget/issues)
 
-A custom widget for ArcGIS Experience Builder Developer Edition 1.20. Displays the latitude/longitude, scale, and zoom of the current map view, and provides one-click links to external map services (Pictometry, Google Street View, Google Maps 3D, Bing Satellite, Bing Streetside) for the clicked location.
+A custom widget for ArcGIS Experience Builder Developer Edition 1.22. Displays the latitude/longitude, scale, and zoom of the current map view, and provides one-click links to external map services (Pictometry, Google Street View, Google Maps 3D, Bing Satellite, Bing Streetside) for the clicked location.
 
 See the [widget README](./externalmapcoordinates/README.md) for installation, features, and troubleshooting.
 
@@ -39,7 +39,7 @@ If you clone the repository instead of using the zip, delete `externalmapcoordin
 
 ## Publishing updates (maintainer notes)
 
-After changes have been made in the live EB folder at `C:\arcgis-experience-builder-1.20\client\your-extensions\widgets\externalmapcoordinates\`, from a terminal opened in this repo folder:
+After changes have been made in the live EB folder at `C:\arcgis-experience-builder-1.22\client\your-extensions\widgets\externalmapcoordinates\`, from a terminal opened in this repo folder:
 
 - Code update only:
 

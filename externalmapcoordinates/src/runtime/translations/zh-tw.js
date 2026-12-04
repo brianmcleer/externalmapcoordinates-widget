@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "筆放置在纬度 {lat}經度 {lon}",
         srCopied: "坐标已复制到剪貼簿",
         srUnsupportedSr: "此地圖使用空間參考 {wkid} 部件不能轉換。 請使用Web Mercator或 WGS84 基圖 。",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "請選擇地圖 。",
         selectMapWidget: "選擇地圖",
         settings: "設定",

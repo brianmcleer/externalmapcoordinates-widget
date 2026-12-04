@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Пин, поставен на географска ширина {lat}, географска дължина {lon}",
         srCopied: "Координати копирани в системния буфер",
         srUnsupportedSr: "Тази карта използва пространствена справка {wkid} които джаджата не може да конвертира. Моля, използвайте уеб Mercator или WGS84 базова карта.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Моля, изберете карта.",
         selectMapWidget: "Избор на карта",
         settings: "Настройки",

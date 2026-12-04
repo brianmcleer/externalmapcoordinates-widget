@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "המונחים: latitude {lat}המונחים: longitude {lon}",
         srCopied: "קואודורות הועתקו ל-Creboard",
         srUnsupportedSr: "מפה זו משתמשת בהתייחסות מרחבית {wkid} איזה widget לא יכול להמיר. אנא השתמש ב-Web Mercator או WGS84 Basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "בחר מפה.",
         selectMapWidget: "בחר מפה",
         settings: "הגדרות",

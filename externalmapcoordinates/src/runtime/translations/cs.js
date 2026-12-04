@@ -40,6 +40,7 @@ System.register([], function (e) {
         srPinPlaced: "Pin umístěný v zeměpisné šířce {lat}, zeměpisná délka {lon}",
         srCopied: "Souřadnice zkopírované do schránky",
         srUnsupportedSr: "Tato mapa používá prostorový odkaz {wkid} který widget nemůže převést. Použijte prosím webový Mercator nebo WGS84 basemap.",
+        copyFailed: "The browser blocked copying. The coordinates are selected in the box below; press Ctrl+C to copy them.",
         pleaseSelectMap: "Vyberte prosím mapu.",
         selectMapWidget: "Vybrat mapu",
         settings: "Nastavení",
